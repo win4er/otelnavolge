@@ -1060,3 +1060,90 @@ footer {
         text-align: center;
     }
 }
+
+.price-note {
+    color: #666;
+    font-size: 14px;
+    font-style: italic;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #f8f8f8;
+    border-left: 3px solid #1a1a1a;
+}
+
+.room-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.room-actions .btn-small {
+    flex: 1;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .room-actions {
+        flex-direction: column;
+    }
+}
+
+.date-selector {
+    background-color: #f8f8f8;
+    padding: 40px 0;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.date-form {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.date-form h3 {
+    margin-bottom: 30px;
+    font-size: 20px;
+}
+
+.date-inputs {
+    display: flex;
+    gap: 20px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.date-inputs .form-group {
+    flex: 1;
+    min-width: 200px;
+    margin-bottom: 0;
+}
+
+.date-inputs .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.date-inputs .form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #eaeaea;
+    background-color: #fff;
+    font-family: inherit;
+}
+
+.date-inputs button {
+    min-width: 150px;
+}
+
+@media (max-width: 768px) {
+    .date-inputs {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .date-inputs button {
+        width: 100%;
+    }
+}

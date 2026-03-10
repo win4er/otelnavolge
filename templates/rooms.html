@@ -22,12 +22,9 @@
                         <span>🛏️ {{$room.BedType}}</span>
                     </div>
                     <p>{{$room.Description}}</p>
-                    <div class="room-price">
-                        <span class="price">{{$room.Price}}</span>
-                        <div class="room-actions">
-                            <button class="btn btn-small" onclick="openModal({{$index}})">Подробнее</button>
-                            <a href="{{$room.YandexURL}}" target="_blank" class="btn btn-small btn-primary">Забронировать</a>
-                        </div>
+                    <div class="room-actions">
+                        <button class="btn btn-small" onclick="openModal({{$index}})">Подробнее</button>
+                        <a href="{{$room.YandexURL}}" target="_blank" class="btn btn-small btn-primary">Забронировать на Яндексе</a>
                     </div>
                 </div>
             </div>
@@ -93,17 +90,13 @@
                             </ul>
                         </div>
 
-                        <div class="details-section price-section">
-                            <h3>Стоимость</h3>
-                            <div class="price-block">
-                                <span class="modal-price">{{$room.Price}}</span>
-                            </div>
-                            
-                            <!-- Кнопка бронирования на Яндекс.Путешествиях -->
+                        <div class="details-section">
+                            <h3>Бронирование</h3>
+                            <p class="price-note">Актуальные цены и наличие мест смотрите на Яндекс.Путешествиях</p>
                             <a href="{{$room.YandexURL}}" 
                                target="_blank" 
                                class="btn btn-primary btn-block">
-                                Забронировать на Яндекс.Путешествиях
+                                Перейти к бронированию
                             </a>
                             <a href="/contacts" class="btn btn-outline btn-block">
                                 Связаться с менеджером
@@ -117,36 +110,29 @@
 </div>
 {{end}}
 
-<!-- JavaScript для модальных окон -->
 <script>
-// Открыть модальное окно
 function openModal(index) {
     document.getElementById('modal-' + index).style.display = 'flex';
     document.body.style.overflow = 'hidden';
 }
 
-// Закрыть модальное окно
 function closeModal(index) {
     document.getElementById('modal-' + index).style.display = 'none';
     document.body.style.overflow = 'auto';
 }
 
-// Сменить главное изображение
 function changeImage(modalIndex, imageIndex) {
     const mainImage = document.getElementById('main-image-' + modalIndex);
     const thumbnails = document.querySelectorAll('#modal-' + modalIndex + ' .thumbnail');
     
-    // Получаем URL изображения из миниатюры
     const thumbnailImg = thumbnails[imageIndex].querySelector('img');
     mainImage.src = thumbnailImg.src;
     mainImage.alt = thumbnailImg.alt;
     
-    // Обновляем активный класс для миниатюр
     thumbnails.forEach(thumb => thumb.classList.remove('active'));
     thumbnails[imageIndex].classList.add('active');
 }
 
-// Закрыть модальное окно при клике вне его
 window.onclick = function(event) {
     if (event.target.classList.contains('modal')) {
         const modals = document.getElementsByClassName('modal');
@@ -157,7 +143,6 @@ window.onclick = function(event) {
     }
 }
 
-// Закрытие по клавише Escape
 document.addEventListener('keydown', function(event) {
     if (event.key === 'Escape') {
         const modals = document.getElementsByClassName('modal');
