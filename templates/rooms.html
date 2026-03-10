@@ -1,0 +1,158 @@
+{{define "content"}}
+<section class="page-header">
+    <div class="container">
+        <h2>Номера</h2>
+        <p>Выберите идеальное пространство для вашего отдыха</p>
+    </div>
+</section>
+
+<section class="rooms-grid">
+    <div class="container">
+        <div class="rooms-list">
+            {{range $index, $room := .Rooms}}
+            <div class="room-card">
+                <div class="room-image">
+                    <img src="{{$room.MainImage}}" alt="{{$room.Name}}">
+                </div>
+                <div class="room-info">
+                    <h3>{{$room.Name}}</h3>
+                    <div class="room-details">
+                        <span>👥 {{$room.Capacity}}</span>
+                        <span>📏 {{$room.Area}}</span>
+                        <span>🛏️ {{$room.BedType}}</span>
+                    </div>
+                    <p>{{$room.Description}}</p>
+                    <div class="room-price">
+                        <span class="price">{{$room.Price}}</span>
+                        <button class="btn btn-small" onclick="openModal({{$index}})">Подробнее</button>
+                    </div>
+                </div>
+            </div>
+            {{end}}
+        </div>
+    </div>
+</section>
+
+<!-- Модальные окна для каждого номера -->
+{{range $index, $room := .Rooms}}
+<div id="modal-{{$index}}" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>{{$room.Name}}</h2>
+            <span class="close" onclick="closeModal({{$index}})">&times;</span>
+        </div>
+        
+        <div class="modal-body">
+            <!-- Галерея изображений -->
+            {{if $room.InteriorImages}}
+            <div class="gallery">
+                <div class="gallery-main">
+                    <img id="main-image-{{$index}}" src="{{(index $room.InteriorImages 0).URL}}" alt="{{(index $room.InteriorImages 0).Description}}">
+                </div>
+                <div class="gallery-thumbnails">
+                    {{range $imgIndex, $image := $room.InteriorImages}}
+                    <div class="thumbnail" onclick="changeImage({{$index}}, {{$imgIndex}})">
+                        <img src="{{$image.URL}}" alt="{{$image.Description}}">
+                    </div>
+                    {{end}}
+                </div>
+            </div>
+            {{else}}
+            <p>Фотографии временно отсутствуют</p>
+            {{end}}
+
+            <!-- Детальная информация -->
+            <div class="room-details-info">
+                <div class="details-section">
+                    <h3>Описание</h3>
+                    <p>{{$room.Description}}</p>
+                </div>
+
+                <div class="details-section">
+                    <h3>Характеристики</h3>
+                    <ul class="features-list">
+                        <li><strong>Площадь:</strong> {{$room.Area}}</li>
+                        <li><strong>Вместимость:</strong> {{$room.Capacity}}</li>
+                        <li><strong>Спальное место:</strong> {{$room.BedType}}</li>
+                    </ul>
+                </div>
+
+                <div class="details-section">
+                    <h3>Удобства в номере</h3>
+                    <ul class="features-list">
+                        {{range $room.Features}}
+                        <li>✓ {{.}}</li>
+                        {{end}}
+                    </ul>
+                </div>
+
+                <div class="details-section">
+                    <h3>Стоимость</h3>
+                    <p class="modal-price">{{$room.Price}}</p>
+                    <button class="btn btn-primary" onclick="bookRoom('{{$room.Name}}')">Забронировать</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}
+
+<!-- JavaScript для модальных окон -->
+<script>
+// Открыть модальное окно
+function openModal(index) {
+    document.getElementById('modal-' + index).style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+}
+
+// Закрыть модальное окно
+function closeModal(index) {
+    document.getElementById('modal-' + index).style.display = 'none';
+    document.body.style.overflow = 'auto';
+}
+
+// Сменить главное изображение
+function changeImage(modalIndex, imageIndex) {
+    const mainImage = document.getElementById('main-image-' + modalIndex);
+    const thumbnails = document.querySelectorAll('#modal-' + modalIndex + ' .thumbnail');
+    
+    // Получаем URL изображения из миниатюры
+    const thumbnailImg = thumbnails[imageIndex].querySelector('img');
+    mainImage.src = thumbnailImg.src;
+    mainImage.alt = thumbnailImg.alt;
+    
+    // Обновляем активный класс для миниатюр
+    thumbnails.forEach(thumb => thumb.classList.remove('active'));
+    thumbnails[imageIndex].classList.add('active');
+}
+
+// Закрыть модальное окно при клике вне его
+window.onclick = function(event) {
+    if (event.target.classList.contains('modal')) {
+        const modals = document.getElementsByClassName('modal');
+        for (let modal of modals) {
+            modal.style.display = 'none';
+        }
+        document.body.style.overflow = 'auto';
+    }
+}
+
+// Функция бронирования
+function bookRoom(roomName) {
+    alert('Спасибо за интерес к номеру "' + roomName + '"! Наш менеджер свяжется с вами в ближайшее время.');
+}
+
+// Закрытие по клавише Escape
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        const modals = document.getElementsByClassName('modal');
+        for (let modal of modals) {
+            if (modal.style.display === 'flex') {
+                modal.style.display = 'none';
+            }
+        }
+        document.body.style.overflow = 'auto';
+    }
+});
+</script>
+{{end}}

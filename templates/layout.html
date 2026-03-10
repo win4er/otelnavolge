@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отель на Волге - {{.Title}}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="/" class="logo">Отель на Волге</a>
+                <ul class="nav-menu">
+                    <li><a href="/" {{if eq .Title "Главная"}}class="active"{{end}}>Главная</a></li>
+                    <li><a href="/rooms" {{if eq .Title "Номера"}}class="active"{{end}}>Номера</a></li>
+                    <li><a href="/services" {{if eq .Title "Услуги"}}class="active"{{end}}>Услуги</a></li>
+                    <li><a href="/contacts" {{if eq .Title "Контакты"}}class="active"{{end}}>Контакты</a></li>
+                </ul>
+                <div class="phone">+7 (999) 123-45-67</div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {{template "content" .}}
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Отель на Волге</h3>
+                    <p>г. Тверь, набережная Афанасия Никитина, 12</p>
+                    <p>Телефон: +7 (999) 123-45-67</p>
+                    <p>Email: info@hotelvolga.ru</p>
+                </div>
+                <div class="footer-menu">
+                    <h4>Меню</h4>
+                    <ul>
+                        <li><a href="/">Главная</a></li>
+                        <li><a href="/rooms">Номера</a></li>
+                        <li><a href="/services">Услуги</a></li>
+                        <li><a href="/contacts">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="social-links">
+                        <a href="#">ВКонтакте</a>
+                        <a href="#">Telegram</a>
+                        <a href="#">Instagram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Отель на Волге. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
