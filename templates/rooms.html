@@ -24,7 +24,10 @@
                     <p>{{$room.Description}}</p>
                     <div class="room-price">
                         <span class="price">{{$room.Price}}</span>
-                        <button class="btn btn-small" onclick="openModal({{$index}})">Подробнее</button>
+                        <div class="room-actions">
+                            <button class="btn btn-small" onclick="openModal({{$index}})">Подробнее</button>
+                            <a href="{{$room.YandexURL}}" target="_blank" class="btn btn-small btn-primary">Забронировать</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -36,60 +39,77 @@
 <!-- Модальные окна для каждого номера -->
 {{range $index, $room := .Rooms}}
 <div id="modal-{{$index}}" class="modal">
-    <div class="modal-content">
+    <div class="modal-content modal-large">
         <div class="modal-header">
             <h2>{{$room.Name}}</h2>
             <span class="close" onclick="closeModal({{$index}})">&times;</span>
         </div>
         
         <div class="modal-body">
-            <!-- Галерея изображений -->
-            {{if $room.InteriorImages}}
-            <div class="gallery">
-                <div class="gallery-main">
-                    <img id="main-image-{{$index}}" src="{{(index $room.InteriorImages 0).URL}}" alt="{{(index $room.InteriorImages 0).Description}}">
-                </div>
-                <div class="gallery-thumbnails">
-                    {{range $imgIndex, $image := $room.InteriorImages}}
-                    <div class="thumbnail" onclick="changeImage({{$index}}, {{$imgIndex}})">
-                        <img src="{{$image.URL}}" alt="{{$image.Description}}">
+            <div class="modal-grid">
+                <!-- Левая колонка - галерея -->
+                <div class="modal-gallery">
+                    {{if $room.InteriorImages}}
+                    <div class="gallery">
+                        <div class="gallery-main">
+                            <img id="main-image-{{$index}}" src="{{(index $room.InteriorImages 0).URL}}" alt="{{(index $room.InteriorImages 0).Description}}">
+                        </div>
+                        <div class="gallery-thumbnails">
+                            {{range $imgIndex, $image := $room.InteriorImages}}
+                            <div class="thumbnail" onclick="changeImage({{$index}}, {{$imgIndex}})">
+                                <img src="{{$image.URL}}" alt="{{$image.Description}}">
+                            </div>
+                            {{end}}
+                        </div>
                     </div>
+                    {{else}}
+                    <p>Фотографии временно отсутствуют</p>
                     {{end}}
                 </div>
-            </div>
-            {{else}}
-            <p>Фотографии временно отсутствуют</p>
-            {{end}}
 
-            <!-- Детальная информация -->
-            <div class="room-details-info">
-                <div class="details-section">
-                    <h3>Описание</h3>
-                    <p>{{$room.Description}}</p>
-                </div>
+                <!-- Правая колонка - информация -->
+                <div class="modal-info">
+                    <div class="room-details-info">
+                        <div class="details-section">
+                            <h3>Описание</h3>
+                            <p>{{$room.Description}}</p>
+                        </div>
 
-                <div class="details-section">
-                    <h3>Характеристики</h3>
-                    <ul class="features-list">
-                        <li><strong>Площадь:</strong> {{$room.Area}}</li>
-                        <li><strong>Вместимость:</strong> {{$room.Capacity}}</li>
-                        <li><strong>Спальное место:</strong> {{$room.BedType}}</li>
-                    </ul>
-                </div>
+                        <div class="details-section">
+                            <h3>Характеристики</h3>
+                            <ul class="features-list">
+                                <li><strong>Площадь:</strong> {{$room.Area}}</li>
+                                <li><strong>Вместимость:</strong> {{$room.Capacity}}</li>
+                                <li><strong>Спальное место:</strong> {{$room.BedType}}</li>
+                            </ul>
+                        </div>
 
-                <div class="details-section">
-                    <h3>Удобства в номере</h3>
-                    <ul class="features-list">
-                        {{range $room.Features}}
-                        <li>✓ {{.}}</li>
-                        {{end}}
-                    </ul>
-                </div>
+                        <div class="details-section">
+                            <h3>Удобства в номере</h3>
+                            <ul class="features-list">
+                                {{range $room.Features}}
+                                <li>✓ {{.}}</li>
+                                {{end}}
+                            </ul>
+                        </div>
 
-                <div class="details-section">
-                    <h3>Стоимость</h3>
-                    <p class="modal-price">{{$room.Price}}</p>
-                    <button class="btn btn-primary" onclick="bookRoom('{{$room.Name}}')">Забронировать</button>
+                        <div class="details-section price-section">
+                            <h3>Стоимость</h3>
+                            <div class="price-block">
+                                <span class="modal-price">{{$room.Price}}</span>
+                            </div>
+                            
+                            <!-- Кнопка бронирования на Яндекс.Путешествиях -->
+                            <a href="{{$room.YandexURL}}" 
+                               target="_blank" 
+                               class="btn btn-primary btn-block">
+                                Забронировать на Яндекс.Путешествиях
+                            </a>
+                            <a href="/contacts" class="btn btn-outline btn-block">
+                                Связаться с менеджером
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -135,11 +155,6 @@ window.onclick = function(event) {
         }
         document.body.style.overflow = 'auto';
     }
-}
-
-// Функция бронирования
-function bookRoom(roomName) {
-    alert('Спасибо за интерес к номеру "' + roomName + '"! Наш менеджер свяжется с вами в ближайшее время.');
 }
 
 // Закрытие по клавише Escape

@@ -149,6 +149,86 @@ header {
     font-size: 14px;
 }
 
+/* ========== HERO СЕКЦИЯ ========== */
+.hero {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #fff;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.hero .container {
+    max-width: 900px;
+    text-align: left;
+    margin-left: 40px;
+}
+
+.hero h1 {
+    font-size: 72px;
+    margin-bottom: 20px;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.hero .price-from {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.hero .btn-primary {
+    background-color: #fff;
+    color: #1a1a1a;
+    border: 2px solid #fff;
+}
+
+.hero .btn-primary:hover {
+    background-color: transparent;
+    color: #fff;
+}
+
+/* ========== РЕЙТИНГ ========== */
+.rating-badge {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    border-radius: 40px;
+    width: fit-content;
+    backdrop-filter: blur(10px);
+}
+
+.rating {
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.stars {
+    color: #ffc107;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.reviews {
+    color: #fff;
+    font-size: 16px;
+    opacity: 0.9;
+}
+
 /* ========== СЕКЦИИ ========== */
 section {
     padding: 100px 0;
@@ -184,7 +264,7 @@ section:last-of-type {
 }
 
 .features-grid {
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 }
 
 .services-list {
@@ -258,6 +338,22 @@ section:last-of-type {
 .room-info h3 {
     margin-bottom: 15px;
     font-size: 32px;
+}
+
+.room-availability {
+    display: inline-block;
+    padding: 5px 12px;
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 20px;
+    margin-bottom: 15px;
+}
+
+.room-availability.last-room {
+    background-color: #ffebee;
+    color: #c62828;
 }
 
 .room-details {
@@ -369,6 +465,12 @@ section:last-of-type {
     background-color: #eaeaea;
     height: 400px;
     border: 1px solid #eaeaea;
+    overflow: hidden;
+}
+
+.map-placeholder iframe {
+    width: 100%;
+    height: 100%;
 }
 
 /* ========== МОДАЛЬНЫЕ ОКНА ========== */
@@ -539,6 +641,42 @@ section:last-of-type {
     margin: 20px 0;
 }
 
+.availability-note {
+    color: #2e7d32;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+/* ========== ДОПОЛНИТЕЛЬНАЯ ИНФОРМАЦИЯ ========== */
+.additional-info {
+    background-color: #f8f8f8;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.info-item {
+    background-color: #fff;
+    padding: 30px;
+    border: 1px solid #eaeaea;
+}
+
+.info-item h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #1a1a1a;
+}
+
+.info-item p {
+    color: #4a4a4a;
+    margin-bottom: 0;
+    line-height: 1.6;
+}
+
 /* ========== ФУТЕР ========== */
 footer {
     background-color: #f8f8f8;
@@ -646,11 +784,17 @@ footer {
     }
     
     .hero h1 {
-        font-size: 48px;
+        font-size: 36px;
     }
     
     .hero .container {
         margin-left: 20px;
+        margin-right: 20px;
+    }
+    
+    .rating-badge {
+        flex-wrap: wrap;
+        gap: 10px;
     }
     
     section {
@@ -669,6 +813,12 @@ footer {
     .feature-item,
     .room-info {
         padding: 30px;
+    }
+    
+    .room-price {
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
     }
     
     /* Адаптивность модальных окон */
@@ -715,22 +865,21 @@ footer {
 }
 
 @media (max-width: 480px) {
-    h1 { font-size: 32px; }
-    h2 { font-size: 28px; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 24px; }
     
     .hero h1 {
-        font-size: 36px;
+        font-size: 28px;
+    }
+    
+    .rating-badge {
+        width: 100%;
+        justify-content: center;
     }
     
     .room-details {
         flex-direction: column;
         gap: 10px;
-    }
-    
-    .room-price {
-        flex-direction: column;
-        gap: 20px;
-        align-items: flex-start;
     }
     
     .gallery-thumbnails {
@@ -742,46 +891,172 @@ footer {
     }
 }
 
-.hero {
-    min-height: 80vh;
+/* Увеличенное модальное окно */
+.modal-large {
+    max-width: 1200px !important;
+    width: 95%;
+}
+
+/* Двухколоночная сетка для модального окна */
+.modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+/* Галерея в модальном окне */
+.modal-gallery {
+    position: sticky;
+    top: 100px;
+}
+
+.modal-gallery .gallery-main {
+    height: 400px;
+}
+
+.modal-gallery .gallery-thumbnails {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* Информация в модальном окне */
+.modal-info {
+    max-height: 70vh;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.modal-info::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-info::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.modal-info::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.modal-info::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
+
+/* Блок цены */
+.price-section {
+    background-color: #f8f8f8;
+    padding: 25px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.price-block {
     display: flex;
     align-items: center;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    color: #fff;
-    border-bottom: 1px solid #eaeaea;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
-.hero .container {
-    max-width: 900px;
-    text-align: left;
-    margin-left: 40px;
-}
-
-.hero h1 {
-    font-size: 72px;
-    margin-bottom: 30px;
-    max-width: 800px;
-    color: #fff;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-}
-
-.hero p {
-    font-size: 20px;
-    margin-bottom: 40px;
-    color: #fff;
-    max-width: 600px;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
-}
-
-.hero .btn-primary {
-    background-color: #fff;
+.modal-price {
+    font-size: 36px;
+    font-weight: 700;
     color: #1a1a1a;
-    border: 2px solid #fff;
 }
 
-.hero .btn-primary:hover {
+.availability-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 30px;
+}
+
+.availability-badge.last-room {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+/* Кнопки действий */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn-block {
+    width: 100%;
+    text-align: center;
+}
+
+.btn-outline {
     background-color: transparent;
+    border: 2px solid #1a1a1a;
+    color: #1a1a1a;
+}
+
+.btn-outline:hover {
+    background-color: #1a1a1a;
     color: #fff;
+}
+
+/* Адаптивность для модального окна */
+@media (max-width: 1024px) {
+    .modal-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .modal-gallery {
+        position: static;
+    }
+    
+    .modal-gallery .gallery-main {
+        height: 350px;
+    }
+    
+    .modal-info {
+        max-height: none;
+        overflow-y: visible;
+    }
+}
+
+@media (max-width: 768px) {
+    .modal-gallery .gallery-main {
+        height: 250px;
+    }
+    
+    .price-block {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .modal-price {
+        font-size: 28px;
+    }
+}
+
+
+.room-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.room-actions .btn-small {
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .room-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .room-actions .btn-small {
+        width: 100%;
+        text-align: center;
+    }
 }
